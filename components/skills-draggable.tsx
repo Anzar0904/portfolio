@@ -13,11 +13,15 @@ import {
 } from "lucide-react";
 import {
   SiFlask,
+  SiFastapi,
   SiNextdotjs,
   SiPostgresql,
   SiPython,
   SiPytorch,
+  SiReact,
+  SiRedis,
   SiScikitlearn,
+  SiSqlite,
   SiSupabase,
   SiTypescript,
 } from "react-icons/si";
@@ -55,6 +59,8 @@ export function SkillsDraggable() {
   const skills: Skill[] = [
     { label: "Python", icon: <SiPython className="h-3 w-3" /> },
     { label: "PyTorch", icon: <SiPytorch className="h-3 w-3" /> },
+    { label: "FastAPI", icon: <SiFastapi className="h-3 w-3" /> },
+    { label: "React", icon: <SiReact className="h-3 w-3" /> },
     { label: "Next.js 15", icon: <SiNextdotjs className="h-3 w-3" /> },
     { label: "TypeScript", icon: <SiTypescript className="h-3 w-3" /> },
     { label: "Attention U-Net", icon: <Sparkles className="h-3 w-3" /> },
@@ -63,18 +69,23 @@ export function SkillsDraggable() {
     { label: "Flask", icon: <SiFlask className="h-3 w-3" /> },
     { label: "Scikit-learn", icon: <SiScikitlearn className="h-3 w-3" /> },
     { label: "XGBoost", icon: <Cpu className="h-3 w-3" /> },
+    { label: "SQLite", icon: <SiSqlite className="h-3 w-3" /> },
+    { label: "PyMuPDF", icon: <Cpu className="h-3 w-3" /> },
+    { label: "Qdrant", icon: <BrainCircuit className="h-3 w-3" /> },
+    { label: "Redis", icon: <SiRedis className="h-3 w-3" /> },
+    { label: "pytest", icon: <ShieldCheck className="h-3 w-3" /> },
     { label: "System Design", icon: <Network className="h-3 w-3" /> },
     { label: "Row-Level Security", icon: <ShieldCheck className="h-3 w-3" /> },
     { label: "AI Agents", icon: <Bot className="h-3 w-3" /> },
-    { label: "Context Engineering", icon: <BrainCircuit className="h-3 w-3" /> },
+    { label: "Human-in-the-Loop Guardrails", icon: <ShieldCheck className="h-3 w-3" /> },
   ];
 
   return (
     <div>
       <div className="mb-2 flex items-center justify-between">
-        <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+        <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
           Skills
-        </h3>
+        </h2>
       </div>
       <div className={cn("relative flex flex-wrap gap-2")}>
         {skills.map(s => (

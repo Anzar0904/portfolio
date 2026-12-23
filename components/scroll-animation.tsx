@@ -1,11 +1,12 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
+import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
+
+import { motion, useInView } from "framer-motion";
+import { useRef, type ReactNode } from "react";
 
 interface ScrollAnimationProps {
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
   delay?: number;
   duration?: number;
@@ -23,35 +24,17 @@ export function ScrollAnimation({
 }: ScrollAnimationProps) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-20px" });
-
-  const directionVariants = {
-    up: { y: distance, opacity: 0 },
-    down: { y: -distance, opacity: 0 },
-    left: { x: distance, opacity: 0 },
-    right: { x: -distance, opacity: 0 },
-    fade: { opacity: 0 },
-  };
-
-  const animateVariants = {
-    hidden: directionVariants[direction],
-    visible: {
-      y: 0,
-      x: 0,
-      opacity: 1,
-      transition: {
-        duration,
-        delay,
-        ease: [0.16, 1, 0.3, 1] as any, // Custom smooth easing
-      },
-    },
-  };
+  const reducedMotion = usePrefersReducedMotion();
+  const enter = isInView && !reducedMotion;
+  const x = direction === "left" ? distance : direction === "right" ? -distance : 0;
+  const y = direction === "up" ? distance : direction === "down" ? -distance : 0;
 
   return (
     <motion.div
       ref={ref}
-      initial="hidden"
-      animate={isInView ? "visible" : "hidden"}
-      variants={animateVariants}
+      initial={false}
+      animate={enter ? { x: [x, 0], y: [y, 0], opacity: [0.6, 1] } : { x: 0, y: 0, opacity: 1 }}
+      transition={{ duration: reducedMotion ? 0 : duration, delay: enter ? delay : 0, ease: [0.16, 1, 0.3, 1] }}
       className={className}
     >
       {children}
@@ -59,162 +42,38 @@ export function ScrollAnimation({
   );
 }
 
-// Smooth fade-in for text elements
-export function FadeInText({
-  children,
-  className = "",
-  delay = 0,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  delay?: number;
-}) {
-  return (
-    <ScrollAnimation
-      direction="fade"
-      delay={delay}
-      duration={0.6}
-      className={className}
-    >
-      {children}
-    </ScrollAnimation>
-  );
+type AnimationProps = { children: ReactNode; className?: string; delay?: number };
+
+export function FadeInText(props: AnimationProps) {
+  return <ScrollAnimation {...props} direction="fade" />;
 }
 
-// Smooth slide-up for sections
-export function SlideUp({
-  children,
-  className = "",
-  delay = 0,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  delay?: number;
-}) {
-  return (
-    <ScrollAnimation
-      direction="up"
-      delay={delay}
-      duration={0.6}
-      distance={40}
-      className={className}
-    >
-      {children}
-    </ScrollAnimation>
-  );
+export function SlideUp(props: AnimationProps) {
+  return <ScrollAnimation {...props} direction="up" />;
 }
 
-// Smooth slide-in from left
-export function SlideInLeft({
-  children,
-  className = "",
-  delay = 0,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  delay?: number;
-}) {
-  return (
-    <ScrollAnimation
-      direction="left"
-      delay={delay}
-      duration={0.6}
-      distance={30}
-      className={className}
-    >
-      {children}
-    </ScrollAnimation>
-  );
+export function SlideInLeft(props: AnimationProps) {
+  return <ScrollAnimation {...props} direction="left" distance={30} />;
 }
 
-// Smooth slide-in from right
-export function SlideInRight({
-  children,
-  className = "",
-  delay = 0,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  delay?: number;
-}) {
-  return (
-    <ScrollAnimation
-      direction="right"
-      delay={delay}
-      duration={0.6}
-      distance={30}
-      className={className}
-    >
-      {children}
-    </ScrollAnimation>
-  );
-}
-
-// Staggered animation for lists
-interface StaggeredAnimationProps {
-  children: React.ReactNode;
-  className?: string;
-  staggerDelay?: number;
-  duration?: number;
-  direction?: "up" | "down" | "left" | "right";
-  distance?: number;
+export function SlideInRight(props: AnimationProps) {
+  return <ScrollAnimation {...props} direction="right" distance={30} />;
 }
 
 export function StaggeredAnimation({
   children,
   className = "",
-  staggerDelay = 0.1,
-  duration = 0.6,
+  delay = 0,
   direction = "up",
   distance = 20,
-}: StaggeredAnimationProps) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
-
-  const directionVariants = {
-    up: { y: distance, opacity: 0 },
-    down: { y: -distance, opacity: 0 },
-    left: { x: distance, opacity: 0 },
-    right: { x: -distance, opacity: 0 },
-  };
-
-  const containerVariants = {
-    hidden: {},
-    visible: {
-      transition: {
-        staggerChildren: staggerDelay,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: directionVariants[direction],
-    visible: {
-      y: 0,
-      x: 0,
-      opacity: 1,
-      transition: {
-        duration,
-        ease: [0.25, 0.46, 0.45, 0.94] as any,
-      },
-    },
-  };
-
+}: Omit<ScrollAnimationProps, "duration">) {
   return (
-    <motion.div
-      ref={ref}
-      initial="hidden"
-      animate={isInView ? "visible" : "hidden"}
-      variants={containerVariants}
-      className={className}
-    >
-      {Array.isArray(children)
-        ? children.map((child, index) => (
-            <motion.div key={index} variants={itemVariants}>
-              {child}
-            </motion.div>
-          ))
-        : children}
-    </motion.div>
+    <div className={className}>
+      {(Array.isArray(children) ? children : [children]).map((child, index) => (
+        <ScrollAnimation key={index} direction={direction} distance={distance} delay={delay + index * 0.08}>
+          {child}
+        </ScrollAnimation>
+      ))}
+    </div>
   );
 }

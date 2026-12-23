@@ -21,25 +21,25 @@ import {
 
 export default function Page() {
   return (
-    <main className="min-h-dvh bg-grid pb-32 pt-6 dark:bg-neutral-950">
+    <main id="main-content" tabIndex={-1} className="min-h-dvh [overflow-wrap:anywhere] bg-grid pb-32 pt-6 dark:bg-neutral-950">
       <FadeInText>
-        <nav className="mx-auto mb-4 flex w-full max-w-xl items-center justify-between px-4 md:px-6 lg:px-8 text-xs text-neutral-600 dark:text-neutral-300">
+        <nav className="mx-auto mb-4 flex w-full max-w-xl flex-wrap items-center justify-between gap-x-4 px-4 md:px-6 lg:px-8 text-xs text-neutral-600 dark:text-neutral-300">
           <Link
             href="#"
-            className="font-semibold text-neutral-900 dark:text-neutral-50"
+            className="tap-target font-semibold text-neutral-900 dark:text-neutral-50"
           >
             anzar.
           </Link>
           <div className="flex items-center gap-2 sm:gap-4">
             <a
               href="#experience"
-              className="hover:text-neutral-900 dark:hover:text-neutral-50 text-xs sm:text-xs"
+              className="tap-target hover:text-neutral-900 dark:hover:text-neutral-50 text-xs sm:text-xs"
             >
               experience
             </a>
             <a
               href="#projects"
-              className="hover:text-neutral-900 dark:hover:text-neutral-50 text-xs sm:text-xs"
+              className="tap-target hover:text-neutral-900 dark:hover:text-neutral-50 text-xs sm:text-xs"
             >
               projects
             </a>
@@ -65,16 +65,16 @@ export default function Page() {
                       duration={2.2}
                       spread={1.2}
                     >
-                      hi there, I'm
+                      hi there, I&apos;m
                     </TextShimmer>
                     <TimeCounter className="text-xs text-neutral-500 dark:text-neutral-400 font-mono" />
                   </div>
                 </FadeInText>
                 <SlideInLeft delay={0.2}>
-                  <div className="flex items-center gap-3">
-                    <div className="h-16 w-16 ring-2 ring-neutral-200 dark:ring-neutral-900 rounded-full overflow-hidden">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <div className="h-16 w-16 shrink-0 ring-2 ring-neutral-200 dark:ring-neutral-900 rounded-full overflow-hidden">
                       <Image
-                        src="/facedemo.jpeg"
+                        src="/avatar.webp"
                         alt="Mohammad Anzar Akhtar"
                         width={64}
                         height={64}
@@ -82,7 +82,7 @@ export default function Page() {
                         priority
                       />
                     </div>
-                    <h1 className="text-2xl md:text-3xl font-medium tracking-tight text-neutral-900 dark:text-neutral-50">
+                    <h1 className="min-w-0 flex-[1_1_8rem] break-words text-2xl md:text-3xl font-medium tracking-tight text-neutral-900 dark:text-neutral-50">
                       Mohammad Anzar Akhtar
                     </h1>
                   </div>
@@ -96,7 +96,7 @@ export default function Page() {
                         text={[
                           "AI/ML Engineer",
                           "Full-Stack Developer",
-                          "Deep Learning Researcher",
+                          "AI Systems Builder",
                           "Problem Solver",
                         ]}
                         speed={90}
@@ -115,7 +115,7 @@ export default function Page() {
                     <Button
                       size="sm"
                       asChild
-                      className="h-6 w-20 rounded-sm bg-neutral-900 px-4 text-white shadow-sm hover:bg-neutral-900/90 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-200"
+                      className="tap-target h-6 w-20 rounded-sm bg-neutral-900 px-4 text-white shadow-sm hover:bg-neutral-900/90 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-200"
                     >
                       <a
                         href="/resume/anzar-akhtar-resume.pdf"
@@ -130,7 +130,7 @@ export default function Page() {
                       size="sm"
                       variant="ghost"
                       asChild
-                      className="h-6 w-6 rounded-sm border border-neutral-200 p-0 text-neutral-700 hover:bg-neutral-50 dark:border-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-900"
+                      className="tap-target h-6 w-6 rounded-sm border border-neutral-200 p-0 text-neutral-700 hover:bg-neutral-50 dark:border-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-900"
                     >
                       <a
                         href="mailto:anzar0904@gmail.com"
@@ -143,7 +143,7 @@ export default function Page() {
                       size="sm"
                       variant="ghost"
                       asChild
-                      className="h-6 w-6 rounded-sm border border-neutral-200 p-0 text-neutral-700 hover:bg-neutral-50 dark:border-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-900"
+                      className="tap-target h-6 w-6 rounded-sm border border-neutral-200 p-0 text-neutral-700 hover:bg-neutral-50 dark:border-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-900"
                     >
                       <a
                         href="https://github.com/Anzar0904"
@@ -158,10 +158,10 @@ export default function Page() {
                       size="sm"
                       variant="ghost"
                       asChild
-                      className="h-6 w-6 rounded-sm border border-neutral-200 p-0 text-neutral-700 hover:bg-neutral-50 dark:border-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-900"
+                      className="tap-target h-6 w-6 rounded-sm border border-neutral-200 p-0 text-neutral-700 hover:bg-neutral-50 dark:border-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-900"
                     >
                       <a
-                        href="https://www.linkedin.com/in/mohammad-anzar-akhtar-b25397343"
+                        href="https://www.linkedin.com/in/anzar-akhtar-b25397343"
                         target="_blank"
                         rel="noreferrer"
                         aria-label="Open LinkedIn"
@@ -178,13 +178,14 @@ export default function Page() {
             <FadeInText delay={0.5}>
               <section className="mt-4 m-2 justify-center items-center text-[13px] leading-6 text-neutral-600 dark:text-neutral-300">
                 <p>
-                  Most teams are not short on ideas. They are short on engineers
-                  who bridge research and production.{" "}
+                  I&apos;m a B.Tech Computer Science student and AI/ML engineer.{" "}
                   <span className="rounded bg-yellow-200 px-1.5 py-0.5 text-[12px] font-medium text-neutral-900 dark:bg-yellow-300">
                     I ship projects end-to-end,
                   </span>{" "}
-                  from PyTorch deep learning pipelines to security-hardened,
-                  responsive Next.js web applications.
+                  from training models and serving REST APIs at Infosys to
+                  building VeriPay and Pulso, a connected medical device
+                  security research prototype. I work across Python, machine
+                  learning, backend services, and React interfaces.
                 </p>
               </section>
             </FadeInText>
@@ -193,9 +194,9 @@ export default function Page() {
             <SlideUp delay={0.5}>
               <section id="experience" className="mt-6 section-lines p-4">
                 <FadeInText delay={0.1}>
-                  <h3 className="text-sm font-semibold text-neutral-900 dark:text-neutral-50">
+                  <h2 className="text-sm font-semibold text-neutral-900 dark:text-neutral-50">
                     Work Experience.
-                  </h3>
+                  </h2>
                 </FadeInText>
                 <div className="mt-3 space-y-3">
                   <SlideInLeft delay={0.1}>
@@ -209,7 +210,7 @@ export default function Page() {
                       links={[
                         {
                           label: "Completed ↗",
-                          href: "https://www.linkedin.com/in/mohammad-anzar-akhtar-b25397343",
+                          href: "https://www.linkedin.com/in/anzar-akhtar-b25397343",
                         },
                       ]}
                     />
@@ -222,18 +223,53 @@ export default function Page() {
             <SlideUp delay={0.2}>
               <section id="projects" className="mt-8 section-lines p-4">
                 <FadeInText delay={0.1}>
-                  <h3 className="text-sm font-semibold text-neutral-900 dark:text-neutral-50 mb-4">
+                  <h2 className="text-sm font-semibold text-neutral-900 dark:text-neutral-50 mb-4">
                     Projects.
-                  </h3>
+                  </h2>
                 </FadeInText>
                 <div className="space-y-2">
+                  <SlideInLeft delay={0.1}>
+                    <ProjectListItem
+                      title="VeriPay — Invoice Review Platform"
+                      links={[
+                        {
+                          label: "Repository ↗",
+                          href: "https://github.com/Anzar0904/Veripay",
+                        },
+                      ]}
+                      bullets={[
+                        "Built a full-stack invoice review platform that extracts PDF line items with PyMuPDF and reconciles them against purchase orders and goods receipts through a FastAPI backend.",
+                        "Implemented rules to flag overbilling, potential duplicates, and bank-account changes. A synthetic $51,000 invoice flagged five excess units and $5,000 in potential overbilling.",
+                        "Made review submissions safe to retry, saved each decision and its audit event in a single SQLite transaction, and verified the SHA-256 audit chain before simulated ERP export.",
+                        "Validated the release with 107 Python tests and 85 Playwright browser checks covering review controls, saved cases, and JSON export.",
+                      ]}
+                      tags={["Python", "FastAPI", "Next.js", "React", "SQLite", "PyMuPDF"]}
+                    />
+                  </SlideInLeft>
+                  <SlideInRight delay={0.1}>
+                    <ProjectListItem
+                      title="Pulso — Patient Safety Monitor"
+                      links={[
+                        {
+                          label: "Repository ↗",
+                          href: "https://github.com/Anzar0904/pulso",
+                        },
+                      ]}
+                      bullets={[
+                        "Built a real-time monitoring prototype that streams synthetic telemetry from three medical devices to a React dashboard through a Python Server-Sent Events API.",
+                        "Integrated Isolation Forest anomaly detection, digital twin estimates, and HMAC-SHA256 and nonce verification with a PyTorch DQN defense agent and deterministic clinical safety overrides.",
+                        "Evaluated the defense pipeline across 50,000 synthetic samples spanning five scenarios. The recorded benchmark reported 0 missed emergencies and 0.37 ms average decision latency.",
+                      ]}
+                      tags={["Python", "PyTorch", "Scikit-learn", "React", "SSE", "IoMT"]}
+                    />
+                  </SlideInRight>
                   <SlideInLeft delay={0.1}>
                     <ProjectListItem
                       title="CampusConnect — Full-Stack Platform"
                       links={[
                         {
                           label: "Repository ↗",
-                          href: "https://github.com/Anzar0904",
+                          href: "https://github.com/Anzar0904/campusconnect-project",
                         },
                       ]}
                       bullets={[
@@ -249,7 +285,7 @@ export default function Page() {
                       title="CI-MRGS: Multi-Region Glioma Segmentation"
                       links={[
                         {
-                          label: "Research ↗",
+                          label: "GitHub ↗",
                           href: "https://github.com/Anzar0904",
                         },
                       ]}
@@ -271,9 +307,9 @@ export default function Page() {
                         },
                       ]}
                       bullets={[
-                        "Architected a 4-layer unidirectional OS (Core → Integration → Skill → Interface) with a kernel state machine and heuristic intent router executing system queries with 0 LLM hops (7.4 µs dispatch latency).",
+                        "Architected a 4-layer unidirectional OS (Core → Integration → Skill → Interface) with a kernel state machine and heuristic intent router executing system queries with 0 external LLM hops (7.4 µs local dispatch latency).",
                         "Engineered an episodic agent memory system pairing Qdrant vector search with automatic SQLite cosine-similarity fallback during network partitions and MinIO (S3) for durable checkpoint recovery.",
-                        "Implemented a two-phase action approval protocol (/v1/actions/propose → confirm) with local Ollama inference budgeting (Qwen 9B, DeepSeek R1) and SSE real-time telemetry (/v1/events).",
+                        "Implemented a two-phase action approval protocol (/v1/actions/propose → confirm) and inference budgeting across local Ollama models (Qwen 9B, DeepSeek R1) and cloud gateways, plus SSE telemetry with a Next.js command-center dashboard.",
                         "Maintained 100% test pass rate across 1,200 unit and integration tests (pytest in 3.02s) with automated Bandit security verification.",
                       ]}
                       tags={["Python", "Qdrant", "Redis", "MinIO", "Next.js", "Ollama"]}
@@ -286,7 +322,7 @@ export default function Page() {
                       href="https://github.com/Anzar0904"
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 rounded-sm border border-neutral-200 px-3 py-1.5 text-sm text-neutral-700 hover:bg-neutral-50 dark:border-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-900 transition-colors"
+                      className="tap-target inline-flex items-center gap-1 rounded-sm border border-neutral-200 px-3 py-1.5 text-sm text-neutral-700 hover:bg-neutral-50 dark:border-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-900 transition-colors"
                     >
                       View all projects →
                     </a>
@@ -306,31 +342,30 @@ export default function Page() {
             <SlideUp delay={0.3}>
               <section className="mt-8 section-lines p-4">
                 <FadeInText delay={0.1}>
-                  <h3 className="text-sm font-semibold text-neutral-900 dark:text-neutral-50 mb-4">
+                  <h2 className="text-sm font-semibold text-neutral-900 dark:text-neutral-50 mb-4">
                     Education.
-                  </h3>
+                  </h2>
                 </FadeInText>
                 <ul className="space-y-2">
-                  <SlideInLeft delay={0.1}>
-                    <li>
+                  <li>
+                    <SlideInLeft delay={0.1}>
                       <AchievementItem
                         title="IILM University, Greater Noida"
                         date="2024 - 2028"
                         description="Bachelor of Technology - B.Tech, Computer Science & Engineering"
                         logoUrl="/iilm-logo-card.png"
                       />
-                    </li>
-                  </SlideInLeft>
-                  <SlideInRight delay={0.1}>
-                    <li>
+                    </SlideInLeft>
+                  </li>
+                  <li>
+                    <SlideInRight delay={0.1}>
                       <AchievementItem
                         title="Certifications & Specializations"
-                        date="2025"
-                        description="Oracle DBMS Certified (SQL & PL/SQL) · Infosys Springboard Data Science"
+                        description="Oracle DBMS Certified (Oracle SQL, PL/SQL, normalization, transaction management) · Infosys Springboard Data Science & Python Programming (EDA, Scikit-learn, feature engineering, OOP)"
                         logoUrl="/infosys-logo.svg"
                       />
-                    </li>
-                  </SlideInRight>
+                    </SlideInRight>
+                  </li>
                 </ul>
               </section>
             </SlideUp>
@@ -357,13 +392,13 @@ export default function Page() {
                     <Button
                       size="sm"
                       asChild
-                      className="h-9 rounded-md bg-neutral-900 px-4 text-white shadow-sm hover:bg-neutral-900/90 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-200"
+                      className="tap-target h-9 rounded-md bg-neutral-900 px-4 text-white shadow-sm hover:bg-neutral-900/90 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-200"
                     >
                       <a
                         href="mailto:anzar0904@gmail.com"
                         aria-label="Get in touch via email"
                       >
-                        <span className="inline-flex items-center gap-2">
+                        <span className="tap-target inline-flex items-center gap-2">
                           <Mail className="h-4 w-4" />
                           <span>Get in touch</span>
                         </span>
@@ -380,23 +415,23 @@ export default function Page() {
                       target="_blank"
                       rel="noreferrer"
                       aria-label="GitHub"
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-neutral-200 hover:bg-neutral-50 dark:border-neutral-800 dark:hover:bg-neutral-900 transition-colors"
+                      className="tap-target inline-flex h-8 w-8 items-center justify-center rounded-md border border-neutral-200 hover:bg-neutral-50 dark:border-neutral-800 dark:hover:bg-neutral-900 transition-colors"
                     >
                       <Github className="h-4 w-4" />
                     </a>
                     <a
-                      href="https://www.linkedin.com/in/mohammad-anzar-akhtar-b25397343"
+                      href="https://www.linkedin.com/in/anzar-akhtar-b25397343"
                       target="_blank"
                       rel="noreferrer"
                       aria-label="Open LinkedIn"
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-neutral-200 hover:bg-neutral-50 dark:border-neutral-800 dark:hover:bg-neutral-900 transition-colors"
+                      className="tap-target inline-flex h-8 w-8 items-center justify-center rounded-md border border-neutral-200 hover:bg-neutral-50 dark:border-neutral-800 dark:hover:bg-neutral-900 transition-colors"
                     >
                       <Linkedin className="h-4 w-4" />
                     </a>
                     <a
                       href="mailto:anzar0904@gmail.com"
                       aria-label="Email"
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-neutral-200 hover:bg-neutral-50 dark:border-neutral-800 dark:hover:bg-neutral-900 transition-colors"
+                      className="tap-target inline-flex h-8 w-8 items-center justify-center rounded-md border border-neutral-200 hover:bg-neutral-50 dark:border-neutral-800 dark:hover:bg-neutral-900 transition-colors"
                     >
                       <Mail className="h-4 w-4" />
                     </a>

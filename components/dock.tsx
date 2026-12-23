@@ -16,7 +16,7 @@ export function Dock() {
     {
       icon: Linkedin,
       label: "LinkedIn",
-      href: "https://www.linkedin.com/in/mohammad-anzar-akhtar-b25397343",
+      href: "https://www.linkedin.com/in/anzar-akhtar-b25397343",
     },
     {
       icon: Mail,
@@ -36,7 +36,7 @@ export function Dock() {
             href={it.href}
             target={it.href.startsWith("http") ? "_blank" : undefined}
             rel={it.href.startsWith("http") ? "noreferrer" : undefined}
-            className="group inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-sm text-neutral-700 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-900 transition-colors"
+            className="tap-target group inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-sm text-neutral-700 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-900 transition-colors"
           >
             <it.icon className="h-4 w-4 opacity-90" aria-hidden="true" />
             <span className="sr-only">{it.label}</span>

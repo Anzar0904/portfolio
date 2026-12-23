@@ -1,4 +1,6 @@
 "use client";
+
+import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import React, { useMemo, type JSX } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -18,7 +20,8 @@ export function TextShimmer({
   duration = 1.5,
   spread = 4,
 }: TextShimmerProps) {
-  const MotionComponent = motion(Component as keyof JSX.IntrinsicElements);
+  const MotionComponent = useMemo(() => motion.create(Component as keyof JSX.IntrinsicElements), [Component]);
+  const reducedMotion = usePrefersReducedMotion();
 
   const dynamicSpread = useMemo(() => {
     return children.length * spread;
@@ -27,17 +30,18 @@ export function TextShimmer({
   return (
     <MotionComponent
       className={cn(
-        "relative inline-block bg-[length:250%_100%,auto] bg-clip-text",
-        "text-transparent [--base-color:#a1a1aa] [--base-gradient-color:#000000]",
+        "shimmer-text relative inline-block bg-[length:250%_100%,auto] bg-clip-text",
+        "text-transparent [--base-color:#737373] [--base-gradient-color:#000000]",
         "[--bg:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--base-gradient-color),#0000_calc(50%+var(--spread)))] [background-repeat:no-repeat,padding-box]",
-        "dark:[--base-color:#71717a] dark:[--base-gradient-color:#ffffff] dark:[--bg:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--base-gradient-color),#0000_calc(50%+var(--spread)))]",
+        "dark:[--base-color:#a1a1aa] dark:[--base-gradient-color:#ffffff] dark:[--bg:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--base-gradient-color),#0000_calc(50%+var(--spread)))]",
         className
       )}
-      initial={{ backgroundPosition: "100% center" }}
-      animate={{ backgroundPosition: "0% center" }}
+      initial={false}
+      animate={{ backgroundPosition: reducedMotion ? "50% center" : ["100% center", "0% center"] }}
       transition={{
-        repeat: Infinity,
-        duration,
+        type: "tween",
+        repeat: reducedMotion ? 0 : Infinity,
+        duration: reducedMotion ? 0 : duration,
         ease: "linear",
       }}
       style={

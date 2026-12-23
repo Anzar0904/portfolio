@@ -3,7 +3,7 @@ import Image from "next/image";
 
 type AchievementItemProps = {
   title: string;
-  date: string;
+  date?: string;
   description: string;
   href?: string;
   logoUrl?: string;
@@ -25,7 +25,7 @@ export function AchievementItem({
         className
       )}
     >
-      <div className="flex gap-4">
+      <div className="flex flex-wrap gap-4">
         {logoUrl ? (
           <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-md border border-neutral-200 bg-white p-1 text-neutral-700 shadow-sm dark:border-neutral-800">
             <Image
@@ -38,19 +38,21 @@ export function AchievementItem({
           </div>
         ) : null}
 
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-[1_1_8rem]">
           <div className="flex flex-wrap items-start justify-between gap-2">
-            <h4 className="min-w-0 flex-1 text-sm font-semibold text-neutral-900 dark:text-neutral-50">
+            <h3 className="min-w-0 flex-1 text-sm font-semibold text-neutral-900 dark:text-neutral-50">
               {title}
-            </h4>
+            </h3>
             <div className="flex shrink-0 items-center gap-2">
-              <span className="whitespace-nowrap rounded-sm border border-neutral-200 px-1 py-0.25 text-xs text-neutral-600 dark:border-neutral-800 dark:text-neutral-300">
-                {date}
-              </span>
+              {date ? (
+                <span className="whitespace-nowrap rounded-sm border border-neutral-200 px-1 py-0.25 text-xs text-neutral-600 dark:border-neutral-800 dark:text-neutral-300">
+                  {date}
+                </span>
+              ) : null}
               {href ? (
                 <a
                   href={href}
-                  className="whitespace-nowrap rounded-full border border-neutral-200 px-2 py-0.5 text-xs text-neutral-700 hover:bg-neutral-50 dark:border-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-900"
+                  className="tap-target whitespace-nowrap rounded-full border border-neutral-200 px-2 py-0.5 text-xs text-neutral-700 hover:bg-neutral-50 dark:border-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-900"
                 >
                   Read more
                 </a>

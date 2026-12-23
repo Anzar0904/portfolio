@@ -24,9 +24,9 @@ export function ProjectListItem({
       )}
     >
       <header className="flex flex-wrap items-center gap-2">
-        <h4 className="text-sm font-semibold text-neutral-900 dark:text-neutral-50">
+        <h3 className="text-sm font-semibold text-neutral-900 dark:text-neutral-50">
           {title}
-        </h4>
+        </h3>
         <div className="ml-auto flex gap-2">
           {links.map(l => (
             <a
@@ -34,7 +34,7 @@ export function ProjectListItem({
               href={l.href}
               target="_blank"
               rel="noreferrer"
-              className="text-xs rounded-sm border border-neutral-200 px-2 py-0.5 text-neutral-700 hover:bg-neutral-50 dark:border-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-900"
+              className="tap-target text-xs rounded-sm border border-neutral-200 px-2 py-0.5 text-neutral-700 hover:bg-neutral-50 dark:border-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-900"
             >
               {l.label}
             </a>

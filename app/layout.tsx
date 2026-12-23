@@ -1,39 +1,42 @@
 import type React from "react";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
+import { siteUrl, profileDescription } from "@/lib/site";
+import StructuredData from "@/components/structured-data";
+import { MotionProvider } from "@/components/motion-provider";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ErrorBoundary } from "@/components/error-boundary";
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_URL
-    ? `https://${process.env.VERCEL_URL}`
-    : "http://localhost:3000");
-const profileDescription =
-  "AI/ML Engineer & Full-Stack Developer from Lucknow, India building end-to-end systems from model training to deployed UI.";
-
-const geistSans = Geist({
-  subsets: ["latin"],
+const geistSans = localFont({
+  src: "../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2",
   display: "swap",
   variable: "--font-geist-sans",
+  weight: "100 900",
 });
 
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
+const geistMono = localFont({
+  src: "../node_modules/geist/dist/fonts/geist-mono/GeistMono-Variable.woff2",
   display: "swap",
   variable: "--font-geist-mono",
+  weight: "100 900",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Mohammad Anzar Akhtar",
+  alternates: { canonical: siteUrl },
   description: profileDescription,
   keywords: [
     "AI Engineer",
     "ML Engineer",
     "Full-Stack Developer",
     "PyTorch",
+    "FastAPI",
+    "VeriPay",
+    "Pulso",
+    "AIOS",
+    "IoMT",
     "Next.js 15",
     "TypeScript",
     "Supabase",
@@ -77,7 +80,7 @@ export const metadata: Metadata = {
     description: profileDescription,
     images: [
       {
-        url: "/facedemo.jpeg",
+        url: "/social-preview.jpg",
         width: 1200,
         height: 630,
         alt: "Mohammad Anzar Akhtar Portfolio",
@@ -88,12 +91,12 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Mohammad Anzar Akhtar",
     description: profileDescription,
-    images: ["/facedemo.jpeg"],
+    images: ["/social-preview.jpg"],
   },
   icons: {
-    icon: "/facedemo.jpeg",
-    shortcut: "/facedemo.jpeg",
-    apple: "/facedemo.jpeg",
+    icon: [{ url: "/icon-32.png", sizes: "32x32", type: "image/png" }],
+    shortcut: "/icon-32.png",
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   category: "technology",
   classification: "Portfolio Website",
@@ -102,13 +105,6 @@ export const metadata: Metadata = {
     "contact:phone_number": "+91-6393268624",
     "contact:country_name": "India",
     "contact:locality": "Lucknow",
-    "og:site_name": "Mohammad Anzar Akhtar Portfolio",
-    "og:locale": "en_US",
-    "og:type": "website",
-    "og:url": siteUrl,
-    "og:title": "Mohammad Anzar Akhtar",
-    "og:description": profileDescription,
-    "og:image": "/facedemo.jpeg",
   },
 };
 
@@ -131,7 +127,11 @@ export default function RootLayout({
             enableSystem
             disableTransitionOnChange
           >
-            <div className="min-h-dvh">{children}</div>
+            <MotionProvider>
+              <StructuredData />
+              <a href="#main-content" className="skip-link">Skip to content</a>
+              <div className="min-h-dvh">{children}</div>
+            </MotionProvider>
           </ThemeProvider>
         </ErrorBoundary>
       </body>

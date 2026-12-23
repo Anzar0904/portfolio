@@ -19,7 +19,9 @@ function TextShimmerColor() {
   );
 }
 
-export default {
+const demos = {
   TextShimmerBasic,
   TextShimmerColor,
 };
+
+export default demos;
